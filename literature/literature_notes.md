@@ -1,0 +1,28 @@
+# Literature Review Notes: Executable Sustainable HR Policy Engine (Team 1)
+
+## Paper 1: [Insert Paper Title]
+* **Authors & Year:** [e.g., Smith et al., 2023]
+* **Venue / Journal:** [e.g., Journal of Systems and Software]
+* **Core Focus:** [e.g., Model-Driven Engineering / DSL with TextX / HR Scheduling / Policy Engines]
+* **Methodology / Approach:** [Briefly describe how the authors solved their problem in 1-2 sentences]
+* **Key Findings:** [Main results or contributions of the paper]
+* **Limitations / Research Gap:** [What is missing? e.g., lacks sustainability metrics, hardcoded rules, or no explainable JSON traces]
+* **Relevance to Our Project (Team 1):** [How this informs our DSL grammar, semantic validator, or policy interpreter]
+
+## Paper 2: [Insert Paper Title]
+* **Authors & Year:** [Insert Authors, Year]
+* **Venue / Journal:** [Insert Venue]
+* **Core Focus:** [Insert Core Focus]
+* **Methodology / Approach:** [Insert Methodology]
+* **Key Findings:** [Insert Findings]
+* **Limitations / Research Gap:** [Insert Limitations]
+* **Relevance to Our Project (Team 1):** [Insert Relevance]
+
+## Paper 3: [Insert Paper Title]
+* **Authors & Year:** [Insert Authors, Year]
+* **Venue / Journal:** [Insert Venue]
+* **Core Focus:** [Insert Core Focus]
+* **Methodology / Approach:** [Insert Methodology]
+* **Key Findings:** [Insert Findings]
+* **Limitations / Research Gap:** [Insert Limitations]
+* **Relevance to Our Project (Team 1):** [Insert Relevance]
