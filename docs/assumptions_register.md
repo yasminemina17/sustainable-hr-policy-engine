@@ -1,0 +1,9 @@
+# Assumptions Register: Executable Sustainable HR Policy Engine (Team 1)
+
+| ID | Category | Assumption Description | Rationale / Impact on Engine Design |
+| :--- | :--- | :--- | :--- |
+| ASM-01 | Legal & Regulatory | Work, rest, and sustainability rules represent illustrative organizational policies rather than strict statutory labor laws (e.g., Algerian labor code). | Keeps the research focused on MDE policy variability and DSL expressiveness rather than legal compliance verification. |
+| ASM-02 | Time Representation | Shift durations, rest intervals, and timestamps are represented in discrete hours (integers or floats) within a simplified scheduling horizon. | Simplifies arithmetic comparisons in the validator and interpreter without complex timezone or calendar handling. |
+| ASM-03 | Sustainability Metrics | Workspace energy consumption is provided as a static, pre-estimated proxy indicator (e.g., kWh/hour tier) rather than real-time IoT sensor data. | Allows deterministic evaluation and ranking of sustainability preferences during scenario simulation. |
+| ASM-04 | Data Completeness | Input scenario data (employee availability, equipment needs, room capacities) is assumed to be pre-collected and structured before policy evaluation. | Separates data acquisition (HRIS database concerns) from core policy engine execution. |
+| ASM-05 | Constraint Hierarchy | Hard constraints always take absolute precedence; soft preferences are evaluated strictly to rank candidates that have already passed all hard constraints. | Guarantees safety and operational validity before optimizing for energy or workspace consolidation. |
