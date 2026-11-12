@@ -1,13 +1,12 @@
 # Requirement-Source Table: Executable Sustainable HR Policy Engine (Team 1)
 
-| Req ID | Policy Family | Requirement Description | Constraint Type | Operational Source / Scenario Context |
-| :--- | :--- | :--- | :--- | :--- |
-| REQ-A1 | Work & Rest | An employee must be marked as available during the requested shift time window. | Hard Constraint | Project Brief - Family A (Shift Scheduling) |
-| REQ-A2 | Work & Rest | Shift duration must not exceed the maximum allowed hours per shift. | Hard Constraint | Project Brief - Family A (Fatigue Prevention) |
-| REQ-A3 | Work & Rest | Elapsed time since the previous shift end time must be greater than or equal to the required rest interval. | Hard Constraint | Project Brief - Family A (Mandatory Rest Rule) |
-| REQ-B1 | Workspace Assignment | Current workspace occupancy plus the new assignment must not exceed workspace capacity. | Hard Constraint | Project Brief - Family B (Room Capacity Limit) |
-| REQ-B2 | Workspace Assignment | The assigned workspace must provide all equipment required by the employee for the shift. | Hard Constraint | Project Brief - Family B (Equipment Matching) |
-| REQ-C1 | Sustainability | Prefer valid workspaces with lower estimated energy consumption per hour. | Soft Preference | Project Brief - Family C (Energy Optimization) |
-| REQ-C2 | Sustainability | Prefer valid workspaces with higher space utilization ratio to avoid powering under-occupied large rooms. | Soft Preference | Project Brief - Family C (Space Consolidation) |
-| REQ-ENG1 | Engine Core | Soft preferences must never override or violate any hard constraint. | Hard Constraint | Project Brief - Core Engine Semantics |
-| REQ-ENG2 | Engine Core | Every policy evaluation must generate a structured JSON decision trace explaining accepted, rejected, and ranked options. | System Requirement | Project Brief - Explainability & Traceability |
+| Req ID | Representative Constraint ID | Policy Family | Requirement Description | Constraint Type | Bibliographic / Legal Source & Scenario Context |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **REQ-WR1** | `WR-01` | Family 1: Work & Rest | Elapsed rest time between two consecutive shifts must be at least 11 consecutive hours per 24-hour period. | Hard Constraint | **EU Directive 2003/88/EC (Article 3)**; Van den Bergh et al. (2013, Table 12) |
+| **REQ-WR2** | `WR-02` | Family 1: Work & Rest | A mandatory rest break must be granted if the daily working shift exceeds 6 hours. | Hard Constraint | **EU Directive 2003/88/EC (Article 4)**; Van den Bergh et al. (2013, Table 8) |
+| **REQ-CQ1** | `CQ-01` | Family 2: Competencies & Workspace | Employee must possess all mandatory task skills, and the assigned workspace must provide required equipment without exceeding max capacity. | Hard Constraint | **Van den Bergh et al. (2013, Tables 2, 7 & 12)**; Project Brief (Family B) |
+| **REQ-HS1** | `HS-01` | Family 3: Health, Safety & Medical | Night workers with medical contra-indications must be transferred to day work; hazardous/straining night shifts must not exceed 8 hours per 24h. | Hard Constraint | **EU Directive 2003/88/EC (Articles 8 & 9)**; Asensio-Cuesta et al. (2012) |
+| **REQ-CA1** | `CA-01` | Family 4: Contractual, Availability & Leave | Employee must not be scheduled during approved annual/sick leave, and weekly hours must not exceed contractual bounds (capped at 48h/week). | Hard Constraint | **EU Directive 2003/88/EC (Articles 6 & 7)**; Van den Bergh et al. (2013, Tables 2 & 12) |
+| **REQ-SE1** | `SE-01` | Family 5: Sustainability & Ergonomics | Among eligible candidates and workspaces, prioritize active low-energy building zones (kWh consolidation), shorter commute distance, and fair workload balance. | Soft Preference | **Van den Bergh et al. (2013, Tables 9, 10 & 11)**; Yaoyuenyong & Nanthavanij (2005) |
+| **REQ-ENG1** | `CORE-01` | Engine Core Semantics | Soft sustainability and ergonomic preferences must never override or violate any hard legal, medical, or competency constraint. | Hard System Rule | **Project Brief - Core Engine Semantics**; Van den Bergh et al. (2013) |
+| **REQ-ENG2** | `CORE-02` | Engine Explainability | Every policy evaluation must output a structured JSON decision trace explaining accepted, rejected, and ranked candidates. | System Requirement | **Project Brief - Explainability & Traceability**; Kotamarthi et al. (2015) |
