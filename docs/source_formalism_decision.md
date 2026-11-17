@@ -1,50 +1,40 @@
-# Source Formalism Evaluation and Architectural Decision Record
+# Source Formalism Decision & Gap Analysis
 
-## 1. Executive Summary
-To establish a rigorous Model-Driven Engineering (MDE) pipeline for the **Executable Sustainable HR Policy Engine**, we evaluated five candidate modeling formalisms against the seven weighted criteria defined in the Month 1 Gate specification:
-1. **BPMN 2.0** (Business Process Model and Notation)
-2. **UML Activity Diagrams** (with MARTE/Sequence extensions)
-3. **UML / SysML State Machines**
-4. **DMN / Decision Tables** (Decision Model and Notation)
-5. **Controlled Textual Rule DSL** (implemented via Python/TextX, inspired by DMN logic)
+## 1. Selected Formalism
+After evaluating five candidate modeling formalisms against the 7 weighted criteria in `formalism_comparison_matrix.xlsx`, **Team 1 selected a Dedicated Textual DSL implemented with TextX (`4.85 / 5.00`)** as the primary source representation for our HR policy engine.
 
-Based on theoretical foundations in MDE (da Silva, 2015), empirical evidence on transformation languages (Götz et al., 2021), and formal verification studies (Chabbat et al., 2020; Wang et al., 2023; Duangmalai & Dechsupa, 2023), we select a **Hybrid DMN-Inspired Controlled Textual DSL (TextX)** as our primary executable source formalism, complemented by a high-level **BPMN** diagram solely for contextualizing the overall HR workflow.
+* **Primary Source Formalism:** Controlled Textual DSL (`.tx` grammar + `.policy` rule files).
+* **Complementary Workflow Notation:** High-level BPMN/workflow diagram (`hr_workflow_model.pdf`) used strictly to document the overall execution pipeline, not as an executable input.
+* **Target Execution Engine:** Pure Python 3 static validator and deterministic two-tier policy interpreter (`pytest`-verified).
 
 ---
 
-## 2. Weighted Formalism Comparison Matrix
+## 2. Why TextX DSL Was Selected Over Alternatives
+1. **Full Coverage of All 15 Expanded Constraints (`25%` weight):** Unlike BPMN or UML Activity diagrams (which model control flow well but struggle with arithmetic thresholds and weighted soft preferences; da Silva, 2015), a dedicated `textX` grammar directly represents all 5 constraint families (`FAM-01` to `FAM-05`) across 15 concrete rules.
+2. **Unambiguous Semantics & Typing (`20%` + `15%` weights):** From a single `.tx` grammar, `textX` automatically generates an Arpeggio PEG parser and a strongly typed Python metamodel in memory (Dejanović et al., 2016).
+3. **Direct Python Execution Without Heavy M2M Chains (`15%` + `10%` weights):** Empirical research shows that dedicated model transformation languages (like ATL or QVT) suffer from steep learning curves and debugging overhead compared to host GPLs (Götz et al., 2021). Similarly, multi-tool stacks like BPMN + ATL + Drools (Kotamarthi et al., 2015) are too heavy for a lightweight prototype. `textX` lets us validate and interpret the AST directly in Python.
+4. **Git-Friendly Maintainability (`5%` weight):** Plain-text `.policy` files produce clean, line-by-line Git diffs when HR rules evolve (`RQ3`), unlike verbose OMG DMN or UML XMI files.
 
-Scores are assigned on a scale from **1 (Very Poor)** to **5 (Excellent)**. Weighted totals are computed out of **5.00**.
-
-| Evaluation Criterion | Weight | 1. BPMN 2.0 | 2. UML Activity / Sequence (MARTE) | 3. UML / SysML State Machine | 4. DMN / Decision Tables | 5. Controlled Textual Rule DSL (TextX) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Expressiveness for HR assignment rules** | **20%** | 2 (0.40) | 2 (0.40) | 2 (0.40) | 4 (0.80) | **5 (1.00)** |
-| **2. Readability for HR / non-programmer users** | **15%** | 4 (0.60) | 3 (0.45) | 2 (0.30) | **5 (0.75)** | 4 (0.60) |
-| **3. Ease of formalization / metamodeling** | **15%** | 3 (0.45) | 3 (0.45) | 4 (0.60) | 4 (0.60) | **5 (0.75)** |
-| **4. Ease of automatic transformation to executable rules** | **20%** | 2 (0.40) | 2 (0.40) | 3 (0.60) | 4 (0.80) | **5 (1.00)** |
-| **5. Support for both hard and soft constraints** | **10%** | 1 (0.10) | 1 (0.10) | 1 (0.10) | 3 (0.30) | **5 (0.50)** |
-| **6. Tool availability / openness / file format simplicity** | **10%** | 3 (0.30) | 2 (0.20) | 2 (0.20) | 4 (0.40) | **5 (0.50)** |
-| **7. Suitability for generating explanation traces** | **10%** | 2 (0.20) | 2 (0.20) | 2 (0.20) | 4 (0.40) | **5 (0.50)** |
-| **Weighted Total Score (out of 5.00)** | **100%** | **2.45 / 5.00** | **2.20 / 5.00** | **2.40 / 5.00** | **4.05 / 5.00** | **4.85 / 5.00** |
+### Why Other Candidates Were Not Selected
+* **OMG DMN (`4.00 / 5.00`):** Very strong for tabular eligibility rules and FEEL expressions, and we borrow its decision-table clarity. However, its XML interchange format is verbose for manual editing/Git diffs, and FEEL engines are primarily Java-based rather than native Python.
+* **UML State Machines (`2.95 / 5.00`):** Useful for modeling single-entity state lifecycles (Wang et al., 2023), but awkward for stateless candidate evaluation and weighted sustainability ranking.
+* **BPMN 2.0 (`3.03 / 5.00`) & UML Activity Diagrams (`2.95 / 5.00`):** Good for high-level workflow sequence, but graphical diagrams become cluttered when expressing 15 detailed temporal, safety, and multi-criteria preference rules.
 
 ---
 
-## 3. Evidence-Based Critique of Candidate Formalisms
+## 3. Supported vs. Excluded Constructs
+To keep our engine simple, reliable, and aligned with Month 1 scope:
+* **Supported Constructs:** Typed policy declarations (`HARD` vs. `SOFT`), numeric thresholds and units (`hours`, `minutes`, `points`), comparison operators (`<=`, `>=`, `==`, `!=`), role/capability set checks (`in`), soft preference weights (`0.0` to `1.0`), and cross-references between employees, shifts, and rooms.
+* **Excluded Constructs:** General-purpose programming loops, arbitrary recursion, external database queries inside rules, stochastic probability distributions, and NP-hard global solver variables.
 
-### 3.1 Why Process & Behavioral Diagrams (BPMN, UML Activity/Sequence, State Machines) Are Insufficient as Primary Rule Sources
-1. **Inability to Express Multi-Attribute Decision Logic Concisely:** As established by **da Silva (2015, Section 3.2)**, graphical notations are effective for illustrating spatial or temporal control flows, but they scale poorly for large models and are *"poorly applicable to write or visualize logical expressions or complex actions; for such, textual or tabular notations tend to be more appropriate."*
-2. **Separation of Flow Logic and Business Rules:** **Kotamarthi et al. (2015)** demonstrate that embedding business compliance rules inside BPMN/BPEL process flows causes severe maintenance rigidity; their MDBPCM framework explicitly separates BPMN flow models from a dedicated rule modeller (Drools) to achieve runtime adaptability (RQ1 & RQ2).
-3. **Heavyweight Formal Verification Overhead:** Studies translating behavioral UML/SysML diagrams into formal verification engines—such as **Chabbat et al. (2020)** (translating UML MARTE Sequence Diagrams to DTPN and daTA), **Wang et al. (2023)** (transforming SysML State Machines to UPPAAL via ATL), and **Duangmalai & Dechsupa (2023)** (mapping Sequence Diagrams to UPPAAL)—focus on real-time concurrency, message ordering, and deadlock detection. However, they suffer from state-space/clock explosion (Chabbat et al., 2020), lack native time/preference constructs in standard diagrams (Duangmalai & Dechsupa, 2023), and cannot natively compute weighted multi-objective soft scores for HR sustainability.
+---
 
-### 3.2 Why Dedicated M2M Transformation Chains (e.g., ATL/QVT) Are Avoided
-In their Systematic Literature Review of 58 publications, **Götz, Tichy, & Groner (2021)** reveal that external Model-to-Model (M2M) transformation languages (such as ATL and QVT) suffer from severe limitations in **debugging support**, **tool maturity**, **steep learning curves**, and **ecosystem maintainability**, with empirical studies (e.g., Hebig et al., 2018) showing no statistically significant productivity advantage over modern host languages.
+## 4. Gap Analysis Around the Selected Formalism (`TextX DSL`)
+Following Dr. Hariche's methodology, once `TextX DSL` was selected and validated against our 15 expanded constraints (3 per family), we conducted a focused Gap Analysis to identify what `textX` provides out of the box versus what our M2 project must engineer on top of it:
 
-### 3.3 Justification of Our Selected Architecture: Controlled Textual DSL (TextX) + DMN Decision Semantics
-By adopting a **Controlled Textual DSL implemented in Python/TextX** with **DMN-inspired hit policies and priority semantics**:
-* **Direct Metamodel-to-AST Parsing:** TextX automatically constructs the metamodel (Abstract Syntax) and parses policy files directly into Python objects without fragile XMI/ATL intermediate transformations (da Silva, 2015; Götz et al., 2021).
-* **Native Hard vs. Soft Hierarchy:** Unlike standard DMN tables—which struggle with multi-entity optimization unless extended—our DSL explicitly separates `hard_constraint` blocks (eligibility filtering) from `soft_preference` blocks (weighted sustainability scoring), directly addressing the multi-objective requirements identified by **Van den Bergh et al. (2013)**.
-* **Human-Readable Explainability:** Every rule evaluation directly emits a structured JSON Decision Trace explaining exact attribute values, violated legal articles, or soft-score contributions.
-
-## 4. Acknowledged Limitations of the Selected Formalism
-1. **Authoring Curve for Non-Technical Users:** While the controlled textual syntax uses natural keywords (`rule`, `when`, `require`, `prefer`, `weight`), non-programmer HR managers may still prefer a tabular view. We mitigate this by keeping our DSL one-to-one mappable to a DMN decision table representation.
-2. **Scope Bound to Deterministic Evaluation & Heuristic Ranking:** Our interpreter evaluates and ranks candidate assignments deterministically rather than solving large-scale NP-hard combinatorial rosters across thousands of employees (which would require MILP/Branch-and-Price solvers as reviewed in Van den Bergh et al., 2013).
+| Dimension | What Exists in Literature / `textX` Out-of-the-Box | Identified Gap | How Our Engine Addresses the Gap |
+| :--- | :--- | :--- | :--- |
+| **1. Domain Metamodel & Vocabulary** | `textX` is a general-purpose DSL tool (Dejanović et al., 2016) with no built-in HR concepts. | Lack of a compact, typed metamodel uniting work/rest rules, workspace capacities, and energy ratings. | Design `hr_policy.tx` defining typed entities (`Policy`, `HardRule`, `SoftRule`, `Shift`, `Room`) mapped to our 5 families (`RQ1`). |
+| **2. Semantic & Conflict Validation** | `textX` checks syntax and reference existence, but does not detect logical contradictions between rules. | A syntactically valid `.policy` file could still contain contradictory thresholds (e.g., `min_rest > 24h` or `max_weekly_hours < max_daily_hours`). | Implement a Python **Static Validator** (using `textX` model processors) that detects domain contradictions before execution (`RQ2`, `RQ4`). |
+| **3. Hard vs. Soft Evaluation Semantics** | OR solvers (Van den Bergh et al., 2013) support hard/soft constraints in math equations, whereas `textX` only builds an AST. | No built-in execution engine in `textX` to filter hard violations first and score soft sustainability weights second. | Build a deterministic **Two-Tier Python Interpreter**: Tier 1 filters hard constraints; Tier 2 ranks valid candidates by soft weights (`RQ2`). |
+| **4. Explainable Decision Trace** | Traditional scheduling algorithms act as opaque black boxes (Ernst et al., 2004), and `textX` only reports parse errors. | HR officers need human-readable explanations of why a shift/room assignment was rejected or ranked lower. | Emit a structured **JSON Decision Trace** logging every rule check, pass/fail status, and soft score breakdown (`RQ2`). |

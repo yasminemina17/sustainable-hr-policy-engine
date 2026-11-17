@@ -61,7 +61,7 @@
 * **Methodology / Approach:** Builds an ATL-based transformation tool (STMTU) mapping state machine regions, states, and relative/absolute time triggers into UPPAAL templates.
 * **Key Findings:** Enables early formal verification of safety and temporal reachability properties using TCTL.
 * **Limitations / Research Gap:** Designed for single-entity state lifecycles and requires manual template instantiation; cannot express multi-attribute HR filtering or weighted sustainability preferences.
-* **Relevance to Our Project (Team 1):** Supports our comparative evaluation showing why State Machines rank lower (2.40/5.00) for declarative HR rule specification.
+* **Relevance to Our Project (Team 1):** Supports our comparative evaluation showing why State Machines rank lower (3.03/5.00) for declarative HR rule specification.
 
 ## Paper 7: Transforming of the Sequence Diagram into Time-Automata Network
 * **Authors & Year:** Duangmalai, S., & Dechsupa, C. (2023)
@@ -71,3 +71,19 @@
 * **Key Findings:** Detects unreachable branches and message-order violations in interaction models.
 * **Limitations / Research Gap:** Authors explicitly conclude that standard Sequence Diagrams lack native time semantics and require manual post-transformation clock adjustments.
 * **Relevance to Our Project (Team 1):** Reinforces our decision to reject UML Sequence Diagrams as the primary source formalism for time-constrained HR rules.
+
+## Paper 8: textX: A Python tool for Domain-Specific Languages Implementation
+- **Authors & Year:** Dejanović, I., Vaderna, R., Milosavljević, G., & Vuković, Ž. (2016)
+- **Venue / Journal:** Knowledge-Based Systems (Elsevier)
+- **Core Focus:** Lightweight external DSL implementation in Python using an Arpeggio PEG parser and runtime metamodel inference.
+- **Key Findings:** Generates both a parser and a typed Python metamodel from a single `.tx` grammar without heavy Java/IDE dependencies (like Xtext or Eclipse MPS).
+- **Limitations / Research Gap:** Provides the DSL parsing infrastructure only; domain-specific static conflict detection, hard/soft ranking, and JSON decision traces must be built on top of it.
+- **Relevance to Our Project (Team 1):** Selected as our primary source formalism (`4.85/5.00` in our comparison matrix) to parse HR policies and run custom Python validation.
+
+## Document 2: OMG Standard for Decision Model and Notation (DMN)
+- **Authors & Year:** Object Management Group (OMG, 2016 / Spec 1.5–1.7)
+- **Venue / Source:** OMG Official Standard & Specification (`omg.org/dmn`)
+- **Core Focus:** Separating organizational decision logic from business processes using Decision Requirements Diagrams (DRDs), Decision Tables, and FEEL expressions.
+- **Key Findings:** Demonstrates how tabular rules and hit policies make business logic transparent and readable for non-developers.
+- **Limitations / Research Gap:** Uses verbose XML serialization (noisy Git diffs) and relies mostly on JVM tooling rather than native Python.
+- **Relevance to Our Project (Team 1):** Scored second (`4.00/5.00`); inspired our structured rule-table logic inside a cleaner `textX` syntax.
