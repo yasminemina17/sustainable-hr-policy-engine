@@ -1,7 +1,7 @@
 # Constraint Families
 
 ## Context and Selection Logic
-In his Month 1 guidelines, Dr. Hariche suggested four initial candidate categories to investigate: *Workflow and sequence*, *Authorization*, *Business and decision*, and *Temporal constraints*. Instead of copying those labels blindly, we adapted and justified our constraint families based on the actual HR scheduling and workspace allocation scenarios of our prototype.
+In his Month 1 guidelines, we've suggested four initial candidate categories to investigate: *Workflow and sequence*, *Authorization*, *Business and decision*, and *Temporal constraints*. Instead of copying those labels blindly, we adapted and justified our constraint families based on the actual HR scheduling and workspace allocation scenarios of our prototype.
 
 Our engine evaluates candidate shift and room assignments against five main policy families:
 
