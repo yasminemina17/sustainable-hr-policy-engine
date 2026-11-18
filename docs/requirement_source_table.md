@@ -1,12 +1,20 @@
-# Requirement-Source Table: Executable Sustainable HR Policy Engine (Team 1)
+# Requirement-to-Constraint Traceability Matrix
 
-| Req ID | Representative Constraint ID | Policy Family | Requirement Description | Constraint Type | Bibliographic / Legal Source & Scenario Context |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **REQ-WR1** | `WR-01` | Family 1: Work & Rest | Elapsed rest time between two consecutive shifts must be at least 11 consecutive hours per 24-hour period. | Hard Constraint | **EU Directive 2003/88/EC (Article 3)**; Van den Bergh et al. (2013, Table 12) |
-| **REQ-WR2** | `WR-02` | Family 1: Work & Rest | A mandatory rest break must be granted if the daily working shift exceeds 6 hours. | Hard Constraint | **EU Directive 2003/88/EC (Article 4)**; Van den Bergh et al. (2013, Table 8) |
-| **REQ-CQ1** | `CQ-01` | Family 2: Competencies & Workspace | Employee must possess all mandatory task skills, and the assigned workspace must provide required equipment without exceeding max capacity. | Hard Constraint | **Van den Bergh et al. (2013, Tables 2, 7 & 12)**; Project Brief (Family B) |
-| **REQ-HS1** | `HS-01` | Family 3: Health, Safety & Medical | Night workers with medical contra-indications must be transferred to day work; hazardous/straining night shifts must not exceed 8 hours per 24h. | Hard Constraint | **EU Directive 2003/88/EC (Articles 8 & 9)**; Asensio-Cuesta et al. (2012) |
-| **REQ-CA1** | `CA-01` | Family 4: Contractual, Availability & Leave | Employee must not be scheduled during approved annual/sick leave, and weekly hours must not exceed contractual bounds (capped at 48h/week). | Hard Constraint | **EU Directive 2003/88/EC (Articles 6 & 7)**; Van den Bergh et al. (2013, Tables 2 & 12) |
-| **REQ-SE1** | `SE-01` | Family 5: Sustainability & Ergonomics | Among eligible candidates and workspaces, prioritize active low-energy building zones (kWh consolidation), shorter commute distance, and fair workload balance. | Soft Preference | **Van den Bergh et al. (2013, Tables 9, 10 & 11)**; Yaoyuenyong & Nanthavanij (2005) |
-| **REQ-ENG1** | `CORE-01` | Engine Core Semantics | Soft sustainability and ergonomic preferences must never override or violate any hard legal, medical, or competency constraint. | Hard System Rule | **Project Brief - Core Engine Semantics**; Van den Bergh et al. (2013) |
-| **REQ-ENG2** | `CORE-02` | Engine Explainability | Every policy evaluation must output a structured JSON decision trace explaining accepted, rejected, and ranked candidates. | System Requirement | **Project Brief - Explainability & Traceability**; Kotamarthi et al. (2015) |
+## 1. Traceability Overview
+This matrix maps each functional and non-functional project requirement (`REQ-*`) to its corresponding representative constraint ID (`WR-*`, `WS-*`, `AU-*`, `HS-*`, `SU-*`) or core engine architectural requirement (`CORE-*`), ensuring full traceability across `docs/constraint_families.md`, `docs/representative_constraints.md`, and `docs/source_formalism_decision.md`.
+
+---
+
+## 2. Requirements Traceability Table
+
+| Req ID | Representative Constraint ID | Constraint Family | Requirement Description | Grounding Source / Literature |
+| :--- | :--- | :--- | :--- | :--- |
+| **REQ-WR1** | `WR-01` | `FAM-01` (Work & Rest) | Enforce a minimum consecutive daily rest interval (`>= 11.0 hours`) between two scheduled shifts. | EU Directive 2003/88/EC, Art. 3; Van den Bergh et al. (2013, Table 12) |
+| **REQ-WR2** | `WR-02`, `WR-03` | `FAM-01` (Work & Rest) | Enforce mandatory in-shift rest breaks (`>= 30 mins` if shift `> 6h`) and weekly working hour caps (`<= 48.0h`). | EU Directive 2003/88/EC, Arts. 4 & 6 |
+| **REQ-WS1** | `WS-01`, `WS-03` | `FAM-02` (Workspace) | Prevent exceeding physical room headcount capacity and forbid double-booking a room/slot. | Van den Bergh et al. (2013, Table 7); Ernst et al. (2004, Sec. 2) |
+| **REQ-WS2** | `WS-02` | `FAM-02` (Workspace) | Match employee task and accessibility equipment needs against room equipment attributes (`subset_of`). | Van den Bergh et al. (2013, Table 5) |
+| **REQ-AU1** | `AU-01`, `AU-02`, `AU-03` | `FAM-03` (Authorization) | Enforce separation of duties on exception approvals (`approver != requester`) and restrict policy activation to `HR_Policy_Admin`. | Kotamarthi et al. (2015, Sec. 2); Schmidt (2006) |
+| **REQ-HS1** | `HS-01`, `HS-02`, `HS-03` | `FAM-04` (Health & Safety) | Cap consecutive night shifts (`< 3`), restrict night-shift duration (`<= 8.0h`), and enforce daily ergonomic load caps (`<= 85 pts`). | EU Directive 2003/88/EC, Arts. 8–9; Van den Bergh et al. (2013, Sec. 3.2) |
+| **REQ-SU1** | `SU-01`, `SU-02`, `SU-03` | `FAM-05` (Sustainability & Fairness) | Rank valid candidates using weighted soft preferences for energy-efficient zones (`Grade_A`), active floor consolidation, and shift fairness. | Van den Bergh et al. (2013, Tables 9–11) |
+| **REQ-ENG1** | `CORE-01` | Engine Architecture (Static Validation) | Parse `.policy` files via a `TextX` grammar and statically reject contradictory rule thresholds before execution (`RQ1`, `RQ2`). | Dejanović et al. (2016, Sec. 2); Schmidt (2006) |
+| **REQ-ENG2** | `CORE-02` | Engine Architecture (Two-Tier Execution & Trace) | Filter candidates strictly by Hard Constraints first, rank survivors by Soft Preferences second, and emit an explainable JSON Decision Trace (`RQ2`). | Ernst et al. (2004); Van den Bergh et al. (2013, Sec. 3.2–3.3) |
