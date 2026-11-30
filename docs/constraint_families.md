@@ -1,31 +1,42 @@
-# Constraint Families
+# Sustainable HR Policy Constraint Families
 
-## Context and Selection Logic
-In his Month 1 guidelines, we've suggested four initial candidate categories to investigate: *Workflow and sequence*, *Authorization*, *Business and decision*, and *Temporal constraints*. Instead of copying those labels blindly, we adapted and justified our constraint families based on the actual HR scheduling and workspace allocation scenarios of our prototype.
+**Milestone:** Month 1 Gate (Deliverable 4)  
+**Team:** Team 1 (M2 GLSD)
 
-Our engine evaluates candidate shift and room assignments against five main policy families:
+---
 
-## 1. Work and Rest Scheduling (`FAM-01`)
-* **What it covers:** Shift durations, weekly hour limits, and mandatory rest periods between shifts (temporal and business constraints).
-* **Why we need it:** Any valid employee schedule must respect labor regulations (such as EU Directive 2003/88/EC) and prevent overwork.
-* **Initial representative constraint:** `WR-01` (Minimum Daily Rest Between Shifts).
+## 1. Taxonomy Overview
 
-## 2. Workspace and Resource Assignment (`FAM-02`)
-* **What it covers:** Room capacity limits, equipment matching (e.g., accessible desks or dual monitors), and single-room occupancy per time slot (business and structural constraints).
-* **Why we need it:** Scheduling an employee to a shift is useless if there is no valid physical desk or required equipment available for them.
-* **Initial representative constraint:** `WS-01` (Maximum Room Capacity).
+To ensure broad domain coverage across statutory compliance, operational safety, and organizational sustainability, HR policies in our engine are organized into **five orthogonal constraint families** (`FAM-01` to `FAM-05`). Following Van den Bergh et al. (2013) and Böðvarsdóttir & Stidsen (2026), each family maps cleanly to Tier 1 (`HARD` compliance) and/or Tier 2 (`SOFT` sustainability and fairness scoring).
 
-## 3. Authorization and Role Governance (`FAM-03`)
-* **What it covers:** Who is allowed to create, modify, or approve schedule exceptions and policy overrides (authorization and workflow sequence constraints).
-* **Why we need it:** Operational policies require clear role boundaries so regular employees cannot self-approve overtime or rule exceptions.
-* **Initial representative constraint:** `AU-01` (No Self-Approval of Exceptions).
+| Family ID | Family Name | Primary Domain Focus | Default Evaluation Tier | Regulatory / Literature Grounding |
+| :--- | :--- | :--- | :--- | :--- |
+| **FAM-01** | **Work & Rest Time** | Daily rest intervals, maximum weekly hours, and consecutive working days. | **Tier 1 (Hard)** | EU Directive 2003/88/EC (Articles 3, 5, 6); Van den Bergh et al. (2013) |
+| **FAM-02** | **Leave & Exception Handling** | Annual/medical leave protection and authorized emergency operational waivers. | **Tier 1 (Hard / Conditional)** | National Labor Codes; Kotamarthi et al. (2015) |
+| **FAM-03** | **Workspace & Eco-Efficiency** | Room occupancy caps and off-peak eco-zone consolidation to cut HVAC/lighting energy. | **Tier 1 (Hard) & Tier 2 (Soft)** | Corporate ESG / Green IT & Smart Building Policies |
+| **FAM-04** | **Occupational Health & Safety** | Night-shift duration limits, medical fitness certifications, and hazardous role guards. | **Tier 1 (Hard)** | EU Directive 2003/88/EC (Articles 8, 9) |
+| **FAM-05** | **Workload Equity & Commute Sustainability** | Fair distribution of weekend/night shift ratios and low-emission / remote work prioritization. | **Tier 2 (Soft)** | Böðvarsdóttir & Stidsen (2026); Van den Bergh et al. (2013) |
 
-## 4. Health, Ergonomics, and Safety (`FAM-04`)
-* **What it covers:** Night-shift limits, consecutive night rotations, and ergonomic workstation requirements (temporal and safety constraints).
-* **Why we need it:** Long-term HR planning must protect worker health and fatigue levels, as highlighted in personnel scheduling literature (Van den Bergh et al., 2012).
-* **Initial representative constraint:** `HS-01` (Maximum Consecutive Night Shifts).
+---
 
-## 5. Sustainability and Fairness Preferences (`FAM-05`)
-* **What it covers:** Soft preferences for energy-efficient rooms (e.g., daylight zones, consolidated floor usage) and fair distribution of undesirable shifts.
-* **Why we need it:** Unlike hard rules that reject a schedule, soft rules let the engine rank valid options according to ecological and fairness goals.
-* **Initial representative constraint:** `SU-01` (Prefer High-Efficiency Workspace Zone).
+## 2. Detailed Family Descriptions
+
+### FAM-01: Work & Rest Time
+
+Governs temporal boundaries on employee scheduling to prevent fatigue and ensure legal compliance. Rules enforce minimum uninterrupted rest between consecutive shifts (e.g., $\ge 11$ hours) and maximum cumulative working hours per 7-day rolling window (e.g., $\le 48$ hours).
+
+### FAM-02: Leave & Exception Handling
+
+Governs employee availability states and formal override governance. Employees on approved annual, parental, or sick leave cannot be scheduled unless an explicit, supervisor-signed `ExceptionRequest` with valid scope and timestamps overrides a non-statutory operational rule.
+
+### FAM-03: Workspace & Eco-Efficiency
+
+Combines physical safety capacity limits with environmental sustainability targets. Hard rules prohibit assigning more employees to a room than its certified `max_capacity`. Soft preferences reward consolidating staff into designated `ECO_CORE` zones during low-occupancy days so unoccupied building wings can enter energy-saving standby mode.
+
+### FAM-04: Occupational Health & Safety
+
+Enforces mandatory health preconditions and high-risk shift protections. Employees assigned to night shifts (`22:00–06:00`) must hold a valid `night_certified` medical clearance and cannot exceed 8 working hours within any 24-hour night-work period.
+
+### FAM-05: Workload Equity & Commute Sustainability
+
+Captures multi-objective organizational fairness and green HR goals. Soft weighted rules penalize assigning an employee significantly more weekend or night shifts than the team average, and reward remote-work or public-transit assignments that reduce Scope 3 employee commuting emissions.

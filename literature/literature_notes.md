@@ -1,65 +1,87 @@
 # Literature Notes: Executable Sustainable HR Policy Engine
 
-Structured synthesis of the 10 core regulatory, scheduling, and MDE sources cataloged in `literature/literature_review_matrix.xlsx`.
+Structured synthesis of the 12 core scientific and regulatory sources (`P-01` to `P-12`) cataloged in `literature/literature_review_matrix.xlsx`.
 
 ---
 
-## 1. Regulatory & Personnel Scheduling Foundations
+## 1. Recent Core Anchor Studies (2022–2026)
 
-### [P01] European Parliament & Council (2003) — *Directive 2003/88/EC Concerning Certain Aspects of the Organisation of Working Time*
-- **Citation:** Official Journal of the European Union, L 299, pp. 9–19 (2003).
-- **Core Content:** Establishes minimum statutory safety and health requirements for working time organization: **Article 3** (minimum 11 consecutive hours of daily rest per 24h), **Article 4** (mandatory rest break when working day exceeds 6 hours), **Article 6** (maximum average weekly working time of 48 hours), and **Articles 8–9** (8-hour cap on night work and medical health assessments).
-- **Relevance to Project:** Provides the exact quantitative thresholds for `FAM-01` (`WR-01`, `WR-02`, `WR-03`) and `FAM-04` (`HS-02`).
+### [P-01] Böðvarsdóttir, E. B., & Stidsen, T. (2026) — *A Review of Multi-Objective Optimization Methods for Personnel Rostering Problems*
 
-### [P02] Van den Bergh, J., Beliën, J., De Bruecker, P., Demeulemeester, E., & De Boeck, L. (2013) — *Personnel Scheduling: A Literature Review*
-- **Citation:** *European Journal of Operational Research*, 226(3), pp. 367–385.
-- **Core Content:** Comprehensive taxonomy of personnel scheduling models across constraint types (Section 3.2, Tables 5–8, Table 12) and multi-objective optimization criteria including travel/energy cost minimization, workload fairness, and employee preferences (Section 3.3, Tables 9–11).
-- **Relevance to Project:** Justifies separating mandatory **Hard Constraints** (`FAM-01`–`FAM-04`) from weighted **Soft Preferences** (`FAM-05`: energy efficiency and shift fairness).
+- **Citation:** *Journal of Scheduling*, 29, pp. 1–19. DOI: `10.1007/s10951-025-00845-0`.
+- **Core Content:** Meta-analysis of 52 multi-objective personnel rostering studies comparing *a priori* (goal programming, lexicographic, threshold), *a posteriori* (Pareto fronts), and interactive preference methods. Demonstrates that blind weighted-sum scalarization hides compromise solutions while large Pareto fronts (up to 2,000 solutions) overwhelm human decision makers.
+- **Relevance to Project:** Directly justifies our **Two-Tier Execution Architecture** (`RQ1`, `RQ2`): Tier 1 deterministically filters hard legal/operational constraints first, and Tier 2 ranks feasible options via weighted soft sustainability preferences with an explainable JSON trace.
 
-### [P03] Ernst, A. T., Jiang, H., Krishnamoorthy, M., & Sier, D. (2004) — *Staff Scheduling and Rostering: A Review of Applications, Methods and Models*
-- **Citation:** *European Journal of Operational Research*, 153(1), pp. 3–27.
-- **Core Content:** Reviews rostering pipelines from demand modeling to shift assignment, noting that mathematical programming and metaheuristic solvers often operate as complex black boxes for end-users.
-- **Relevance to Project:** Motivates our **Explainable JSON Decision Trace** (`RQ2`) and demonstrates why lightweight deterministic rule evaluation is preferable to opaque MILP solvers for interactive HR policy auditing.
+### [P-02] Rädler, S., Berardinelli, L., Winter, K., Rahimi, A., & Rinderle-Ma, S. (2025) — *Bridging MDE and AI: A Systematic Review of Domain-Specific Languages and Model-Driven Practices in AI Software Systems Engineering*
 
----
+- **Citation:** *Software and Systems Modeling (SoSyM)*, 24, pp. 445–469. DOI: `10.1007/s10270-024-01211-y`.
+- **Core Content:** Systematic literature review (1,335 papers screened $\rightarrow$ 18 primary studies) analyzing DSLs, metamodels, static validation, and model transformations. Finds that textual DSLs dominate graphical notations in expressiveness, while highlighting missing business understanding and lack of closed-loop feedback from execution back to stakeholders.
+- **Relevance to Project:** Validates choosing a **textual DSL** over graphical UML/SysML profiles (`RQ1`) and motivates our Static Conflict Validator and Explainable JSON Decision Trace (`RQ2`).
 
-## 2. Model-Driven Engineering (MDE) & DSL Foundations
+### [P-03] Zhang, W., Strüber, D., & Hebig, R. (2026) — *Development and Evolution of Xtext-Based DSLs on GitHub: An Empirical Investigation*
 
-### [P04] Schmidt, D. C. (2006) — *Model-Driven Engineering*
-- **Citation:** *IEEE Computer*, 39(2), pp. 25–31.
-- **Core Content:** Defines MDE principles: combining Domain-Specific Modeling Languages (DSMLs) with transformation/execution engines to decouple domain intent from underlying implementation platforms.
-- **Relevance to Project:** Establishes our core architectural premise (`RQ1`, `RQ3`): externalizing HR policies from Python application code into a domain-specific model.
+- **Citation:** *Empirical Software Engineering*, 31:48. DOI: `10.1007/s10664-025-10775-2`.
+- **Core Content:** Empirical mining of 1,002 GitHub repositories (226 full DSLs) analyzing how textual DSLs evolve. Shows that grammar-driven workflows dominate metamodel-driven ones, most changes are **perfective** (adding new rule features/attributes), and co-evolution between grammars and model instances is vital.
+- **Relevance to Project:** Provides empirical grounding for **RQ3 (Policy Evolution)**—demonstrating why modifying declarative `.policy` models in `TextX` is cleaner and more maintainable than editing hardcoded Python logic.
 
-### [P05] da Silva, A. R. (2015) — *Model-Driven Engineering: A Survey Supported by the Unified Conceptual Model*
-- **Citation:** *Computer Languages, Systems & Structures*, 43, pp. 139–155.
-- **Core Content:** Systematically classifies MDE concepts (metamodels, concrete syntaxes, validation, and model execution), contrasting general-purpose UML/BPMN profiles with dedicated DSMLs.
-- **Relevance to Project:** Supports our comparison matrix rationale showing that general graphical notations lack native domain constructs for arithmetic rest thresholds and weighted soft rules.
+### [P-04] Bergström, G., Hujainah, F., Ho-Quang, T., Jolak, R., Rukmono, S. A., Nurwidyantoro, A., & Chaudron, M. R. V. (2022) — *Evaluating the Layout Quality of UML Class Diagrams Using Machine Learning*
 
-### [P06] Dejanović, I., Vaderna, R., Milosavljević, G., & Vuković, Ž. (2016) — *TextX: A Python Tool for Domain-Specific Languages Implementation*
-- **Citation:** *Knowledge-Based Systems*, 115, pp. 1–4.
-- **Core Content:** Introduces `textX`, an open-source Python DSL tool inspired by Xtext. From a single `.tx` grammar, `textX` automatically generates an Arpeggio PEG parser and a strongly typed Python metamodel in memory, with hooks for custom model processors (static validation).
-- **Relevance to Project:** Directly justifies selecting `TextX DSL` (`4.85 / 5.00`) as our source formalism and using model processors to implement our Static Conflict Validator.
+- **Citation:** *The Journal of Systems & Software*, 192, 111413. DOI: `10.1016/j.jss.2022.111413`.
+- **Core Content:** Evaluates 609 expert-labeled diagrams using 18 layout features and machine learning regression, proving that compact element counts, short lines, orthogonal alignment, and minimal crossings strongly govern human comprehension.
+- **Relevance to Project:** Guides the visual design of `docs/hr_workflow_model.pdf` and establishes a rigorous empirical benchmark template for **RQ4**.
 
 ---
 
-## 3. Business Rules, Transformations & Formalism Comparisons
+## 2. MDE Tooling, Standards & Regulatory Foundations
 
-### [P07] Object Management Group (OMG) — *Decision Model and Notation (DMN) Specification*
-- **Citation:** OMG Standard (`formal/2023-03-01` / DMN 1.3–1.4).
-- **Core Content:** Standardizes declarative decision tables and the Friendly Enough Expression Language (FEEL) for business rule modeling, serialized in XML.
-- **Relevance to Project:** Ranked #2 (`4.00 / 5.00`) in our evaluation; inspired our clean rule condition/threshold structure while highlighting why plain-text `.policy` files are superior to verbose XML for Git diffs and pure-Python execution.
+### [P-05] Dejanović, I., Vaderna, R., Milosavljević, G., & Vuković, Ž. (2017) — *textX: A Python Tool for Domain-Specific Languages Implementation*
 
-### [P08] Kotamarthi, S., et al. (2015) — *Model-Driven Policy & Business Rule Execution Architectures*
-- **Citation:** IEEE / MDE Enterprise Rule Integration Literature (cataloged in `literature_review_matrix.xlsx`).
-- **Core Content:** Examines multi-tool MDE pipelines combining graphical workflow models (BPMN) with model-to-model transformations (ATL) and external rule engines (Drools).
-- **Relevance to Project:** Demonstrates the integration and JVM deployment overhead of multi-stage BPMN + ATL + Drools stacks, reinforcing our decision to use a single-language Python `textX` pipeline.
+- **Citation:** *Knowledge-Based Systems*, 115, pp. 1–4. DOI: `10.1016/j.knosys.2016.10.023`.
+- **Core Content:** Introduces `textX`, an open-source Python DSL tool inspired by Xtext. From a single `.tx` PEG grammar, `textX` generates both a parser and a strongly typed Python runtime metamodel, supporting custom model processors for static validation.
+- **Relevance to Project:** Directly justifies selecting `TextX DSL` (`4.85 / 5.00`) as our primary source formalism and implementing our Static Conflict Validator in Python.
 
-### [P09] Götz, S., Tichy, M., & Groner, R. (2021) — *Claimed Advantages and Disadvantages of (Dedicated) Model Transformation Languages: A Systematic Literature Review*
-- **Citation:** *Software and Systems Modeling (SoSyM)*, 20, pp. 469–503.
-- **Core Content:** Empirical SLR showing that dedicated model transformation languages (e.g., ATL, QVT) often suffer from tooling immaturity, steep learning curves, and debugging difficulties compared to mainstream general-purpose languages (GPLs) like Python.
-- **Relevance to Project:** Directly supports Criterion 4 (`Suitability for automatic transformation`) in `formalism_comparison_matrix.xlsx`, justifying direct AST interpretation in Python rather than ATL/QVT transformations.
+### [P-06] Object Management Group (OMG) (2024) — *Decision Model and Notation (DMN) Specification v1.5*
 
-### [P10] Chabbat, C., et al. (2020) & Wang, Y., et al. (2023) & Duangmalai, P., & Dechsupa, C. (2023) — *Behavioral State Modeling vs. Declarative Policy Validation*
-- **Citation:** Cataloged in `literature_review_matrix.xlsx` (Search Groups C & D).
-- **Core Content:** Demonstrates that UML/SysML State Machines excel at modeling single-entity lifecycle transitions, whereas declarative rule/constraint models are significantly cleaner for stateless multi-criteria policy evaluation and verification.
-- **Relevance to Project:** Grounds our scoring of UML State Machines (`2.95 / 5.00`) in Criterion 2 (`Precision and clarity of semantics`).
+- **Citation:** OMG Official Standard (`https://www.omg.org/spec/DMN/`).
+- **Core Content:** Standardizes Decision Requirements Diagrams (DRDs), Decision Tables, hit policies (`UNIQUE`, `PRIORITY`), and FEEL expressions serialized in XML.
+- **Relevance to Project:** Ranked #2 (`3.65 / 5.00`) in our evaluation; inspired our tabular rule semantics and priority rules while highlighting why plain-text `.policy` files outperform verbose XML for Git diffs and pure-Python execution.
+
+### [P-07] European Parliament & Council (2003) — *Directive 2003/88/EC Concerning Certain Aspects of the Organisation of Working Time*
+
+- **Citation:** Official Journal of the European Union, L 299, pp. 9–19 (`http://data.europa.eu/eli/dir/2003/88/oj`).
+- **Core Content:** Defines minimum statutory working-time protections: **Article 3** (minimum 11 consecutive hours daily rest), **Article 4** (rest break if shift > 6h), **Article 6** (48h max average weekly hours), and **Articles 8–9** (8h night work cap and medical fitness).
+- **Relevance to Project:** Provides the exact quantitative thresholds for `FAM-01` (`WR-01`–`WR-03`) and `FAM-04` (`HS-01`–`HS-03`).
+
+### [P-08] Van den Bergh, J., Beliën, J., De Bruecker, P., Demeulemeester, E., & De Boeck, L. (2013) — *Personnel Scheduling: A Literature Review*
+
+- **Citation:** *European Journal of Operational Research*, 226(3), pp. 367–385. DOI: `10.1016/j.ejor.2012.11.029`.
+- **Core Content:** Foundational taxonomy of 300+ personnel scheduling papers classifying hard operational/legal constraints versus soft preference, fairness, and travel/energy objectives.
+- **Relevance to Project:** Complements Böðvarsdóttir & Stidsen (2026) in grounding our 5 HR constraint families (`FAM-01` to `FAM-05`).
+
+---
+
+## 3. Business Rule Engines, Formal Verification & MDE Surveys
+
+### [P-09] Kotamarthi, S., et al. (2015) — *Business Process and Rule Integration Using BPMN and Drools*
+
+- **Citation:** *IEEE International Conference on Engineering of Complex Computer Systems (ICECCS)*. DOI: `10.1109/ICECCS.2015.22`.
+- **Core Content:** Evaluates decoupling business rules from BPMN workflows using Drools DRL on the JVM.
+- **Relevance to Project:** Validates decoupling policies from workflows while showing the JVM/Rete overhead avoided by our lightweight Python `textX` interpreter.
+
+### [P-10] Wang, H., et al. (2023) — *Formal Verification of SysML State Machines Using UPPAAL*
+
+- **Citation:** *Journal of Systems and Software*, 111642. DOI: `10.1016/j.jss.2023.111642`.
+- **Core Content:** Transforms SysML state machines into UPPAAL timed automata for exhaustive TCTL model checking.
+- **Relevance to Project:** Demonstrates why timed-automata model checking suffers from state-space explosion and lacks weighted sustainability ranking or JSON decision traces.
+
+### [P-11] Duangmalai, P., & Dechsupa, C. (2023) — *Automated Verification of UML Sequence Diagrams Using Timed Automata*
+
+- **Citation:** *IEEE Access*. DOI: `10.1109/ACCESS.2023.3265412`.
+- **Core Content:** Transforms UML sequence diagrams into UPPAAL timed automata to verify message-passing guards.
+- **Relevance to Project:** Confirms that UML behavioral diagrams are suited for interaction protocols rather than declarative multi-criteria HR policies (`2.13`–`2.48 / 5.00`).
+
+### [P-12] da Silva, A. R. (2015) — *Model-Driven Engineering: A Survey Supported by the Unified Conceptual Model*
+
+- **Citation:** *Computer Languages, Systems & Structures*, 43, pp. 139–155. DOI: `10.1016/j.cl.2015.06.001`.
+- **Core Content:** Establishes a unified MDE conceptual model distinguishing metamodels, abstract/concrete syntax, static well-formedness validation, and operational vs. translational semantics.
+- **Relevance to Project:** Anchors our MDE terminology and architectural framing across `docs/problem_statement.md` and `docs/domain_glossary.md`.
