@@ -1,9 +1,5 @@
 # Representative Baseline Constraints (10-Element Specification)
 
-**Milestone:** Month 1 Gate (Deliverable 5)  
-**Team:** Team 1 (M2 GLSD)  
-**Note:** Per the Month 1 baseline protocol, one canonical constraint is specified per family (`FAM-01` to `FAM-05`) using the standardized 10-element template. In Month 2, each family will expand to 3 rules (15 executable rules total) in the `TextX` DSL.
-
 ---
 
 ## 1. Constraint `CON-01` — Minimum Daily Rest Period (`FAM-01`)

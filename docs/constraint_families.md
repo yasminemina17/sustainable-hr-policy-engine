@@ -1,8 +1,5 @@
 # Sustainable HR Policy Constraint Families
 
-**Milestone:** Month 1 Gate (Deliverable 4)  
-**Team:** Team 1 (M2 GLSD)
-
 ---
 
 ## 1. Taxonomy Overview
