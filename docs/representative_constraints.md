@@ -1,7 +1,5 @@
 # Representative Baseline Constraints (10-Element Specification)
 
----
-
 ## 1. Constraint `CON-01` — Minimum Daily Rest Period (`FAM-01`)
 
 1. **Constraint ID:** `CON-01`

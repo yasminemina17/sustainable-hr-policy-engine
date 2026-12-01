@@ -1,7 +1,5 @@
 # Sustainable HR Policy Constraint Families
 
----
-
 ## 1. Taxonomy Overview
 
 To ensure broad domain coverage across statutory compliance, operational safety, and organizational sustainability, HR policies in our engine are organized into **five orthogonal constraint families** (`FAM-01` to `FAM-05`). Following Van den Bergh et al. (2013) and Böðvarsdóttir & Stidsen (2026), each family maps cleanly to Tier 1 (`HARD` compliance) and/or Tier 2 (`SOFT` sustainability and fairness scoring).

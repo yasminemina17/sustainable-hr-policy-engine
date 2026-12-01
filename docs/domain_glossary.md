@@ -1,7 +1,5 @@
 # Domain Glossary — Executable Sustainable HR Policy Engine
 
----
-
 | Term / Entity | Category | Formal Definition | Key Attributes |
 | :--- | :--- | :--- | :--- |
 | **Employee** | Core Domain Entity | An individual staff member subject to HR scheduling, statutory labor protections, health clearances, and workspace allocation rules. | `employee_id`, `name`, `role`, `contract_hours_max`, `night_certified`, `commute_mode`, `weekly_hours_assigned` |
