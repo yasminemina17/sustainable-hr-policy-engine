@@ -1,8 +1,5 @@
 # Source Formalism Selection & Architectural Decision
 
-**Milestone:** Month 1 Gate   
-**Team:** Team 1 (M2 GLSD)  
-**Companion Artifact:** `docs/formalism_comparison_matrix.xlsx`
 
 ---
 

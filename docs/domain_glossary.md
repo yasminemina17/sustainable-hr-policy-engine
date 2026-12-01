@@ -1,8 +1,5 @@
 # Domain Glossary — Executable Sustainable HR Policy Engine
 
-**Milestone:** Month 1 Gate  
-**Team:** Team 1 (M2 GLSD)
-
 ---
 
 | Term / Entity | Category | Formal Definition | Key Attributes |
