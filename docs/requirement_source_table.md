@@ -1,20 +1,17 @@
-# Requirement-to-Constraint Traceability Matrix
+# Requirement-to-Constraint Traceability Matrix (SC-01 and SC-02)
 
-## 1. Traceability Overview
-This matrix maps each functional and non-functional project requirement (`REQ-*`) to its corresponding representative constraint ID (`WR-*`, `WS-*`, `AU-*`, `HS-*`, `SU-*`) or core engine architectural requirement (`CORE-*`), ensuring full traceability across `docs/constraint_families.md`, `docs/representative_constraints.md`, and `docs/source_formalism_decision.md`.
+All entries are candidates until they are formalized as FR-xx in `functional_requirements.md`.
 
----
-
-## 2. Requirements Traceability Table
-
-| Req ID | Representative Constraint ID | Constraint Family | Requirement Description | Grounding Source / Literature |
-| :--- | :--- | :--- | :--- | :--- |
-| **REQ-WR1** | `WR-01` | `FAM-01` (Work & Rest) | Enforce a minimum consecutive daily rest interval (`>= 11.0 hours`) between two scheduled shifts. | EU Directive 2003/88/EC, Art. 3; Van den Bergh et al. (2013, Table 12) |
-| **REQ-WR2** | `WR-02`, `WR-03` | `FAM-01` (Work & Rest) | Enforce mandatory in-shift rest breaks (`>= 30 mins` if shift `> 6h`) and weekly working hour caps (`<= 48.0h`). | EU Directive 2003/88/EC, Arts. 4 & 6 |
-| **REQ-WS1** | `WS-01`, `WS-03` | `FAM-02` (Workspace) | Prevent exceeding physical room headcount capacity and forbid double-booking a room/slot. | Van den Bergh et al. (2013, Table 7); Ernst et al. (2004, Sec. 2) |
-| **REQ-WS2** | `WS-02` | `FAM-02` (Workspace) | Match employee task and accessibility equipment needs against room equipment attributes (`subset_of`). | Van den Bergh et al. (2013, Table 5) |
-| **REQ-AU1** | `AU-01`, `AU-02`, `AU-03` | `FAM-03` (Authorization) | Enforce separation of duties on exception approvals (`approver != requester`) and restrict policy activation to `HR_Policy_Admin`. | Kotamarthi et al. (2015, Sec. 2); Schmidt (2006) |
-| **REQ-HS1** | `HS-01`, `HS-02`, `HS-03` | `FAM-04` (Health & Safety) | Cap consecutive night shifts (`< 3`), restrict night-shift duration (`<= 8.0h`), and enforce daily ergonomic load caps (`<= 85 pts`). | EU Directive 2003/88/EC, Arts. 8–9; Van den Bergh et al. (2013, Sec. 3.2) |
-| **REQ-SU1** | `SU-01`, `SU-02`, `SU-03` | `FAM-05` (Sustainability & Fairness) | Rank valid candidates using weighted soft preferences for energy-efficient zones (`Grade_A`), active floor consolidation, and shift fairness. | Van den Bergh et al. (2013, Tables 9–11) |
-| **REQ-ENG1** | `CORE-01` | Engine Architecture (Static Validation) | Parse `.policy` files via a `TextX` grammar and statically reject contradictory rule thresholds before execution (`RQ1`, `RQ2`). | Dejanović et al. (2016, Sec. 2); Schmidt (2006) |
-| **REQ-ENG2** | `CORE-02` | Engine Architecture (Two-Tier Execution & Trace) | Filter candidates strictly by Hard Constraints first, rank survivors by Soft Preferences second, and emit an explainable JSON Decision Trace (`RQ2`). | Ernst et al. (2004); Van den Bergh et al. (2013, Sec. 3.2–3.3)
+| Req ID | Constraint | Family | Requirement description | Source or justification | Violation detection | Status |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| REQ-C01 | C01 | FAM-01 | A final decision is accepted only after an earlier manager decision on the same request. | [SUP] example; ASM-08 | Event order and timestamps | Candidate |
+| REQ-C02 | C02 | FAM-02 | The approver must be the requester's line manager and not the requester. | [SUP] example; ASM-03 | Approver identity check | Candidate |
+| REQ-C03 | C03 | FAM-03 | A request reaches the manager only if dates are valid, the balance suffices and no approved leave overlaps. | [SUP] example; ASM-05, ASM-07 | Evaluate three conditions on submission | Candidate |
+| REQ-C04 | C04 | FAM-04 | A request pending beyond `deadline_days` is flagged OVERDUE and the HR Officer is notified. | [SUP] example; ASM-05 | Periodic elapsed-time check | Candidate |
+| REQ-C05 | C05 | FAM-05 | A shift assignment is feasible only if rest since the previous shift is at least `min_rest_hours`. | [REG] Directive 2003/88/EC Art. 3 (to verify); ASM-09 | Gap between consecutive shifts | Candidate |
+| REQ-C06 | C06 | FAM-06 | A room assignment is feasible only if the room's capacity is not exceeded in the slot. | [HYP]; ASM-04 | Count assignments per room and slot | Candidate |
+| REQ-C07 | C07 | FAM-07 | A NIGHT assignment requires a valid health certificate and a duration within `max_night_shift_hours`. | [REG] Directive Art. 8 and 9 (to verify); ASM-09 | Certificate and duration check | Candidate |
+| REQ-C08 | C08 | FAM-08 | Among feasible candidates, ECO_CORE rooms are preferred when occupancy is below the trigger, using a weighted score. | [HYP]; ASM-09, ASM-10 | Score and ranking visible in the trace | Candidate |
+| REQ-E01 | none | Engine | The policy model is validated statically for contradictions and duplicate rule IDs before execution. | Problem statement, RQ2 | Validation report | Candidate |
+| REQ-E02 | none | Engine | Every evaluation produces a decision trace listing each rule, its result and the reason. | Problem statement, RQ2 | Trace inspection | Candidate |
+| REQ-E03 | none | Engine | Evaluation runs in two tiers: Tier 1 HARD rules filter candidates, then Tier 2 SOFT preferences rank the feasible ones. | Problem statement, ASM-06 | Trace shows tier order | Candidate |
