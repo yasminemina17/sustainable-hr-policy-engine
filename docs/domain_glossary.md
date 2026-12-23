@@ -1,10 +1,4 @@
 # Domain Glossary — Executable Sustainable HR Policy Engine (SC-01 & SC-02)
-
-<<<<<<< HEAD
-=======
-Single reference vocabulary covering **SC-01 (Leave Request Approval, C01–C04)**, **SC-02 (Sustainable Shift & Workspace Allocation, C05–C08)**, and the **Two-Tier MDE Policy Engine**.
-
->>>>>>> cf73a00 (Update assumptions register)
 | Term / Entity | Category | Formal Definition | Key Attributes |
 | :--- | :--- | :--- | :--- |
 | **Employee** | Actor / Core Entity | A staff member who submits leave requests (SC-01) and is the subject of shift and workspace assignments (SC-02). | `employee_id`, `name`, `role`, `manager_id`, `leave_balance_days`, `night_certified`, `night_cert_valid_until` |
