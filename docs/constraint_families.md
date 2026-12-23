@@ -1,15 +1,11 @@
 # Constraint Families — Two-Scenario Scope (SC-01 and SC-02)
 
-<<<<<<< HEAD
-## 1. Taxonomy Overview
-=======
 ## 1. Basis
 The families are derived from the steps of two anchor scenarios documented in `hr_workflow_model.md`:
 - **SC-01 – Leave Request Approval** (workflow, authorization, eligibility, deadline).
 - **SC-02 – Sustainable Shift & Workspace Allocation** (work and rest time, workspace capacity, health and safety, sustainability and fairness).
 
 Each family is kept only because a concrete scenario step triggers it. They are candidate categories, not a mandatory final taxonomy. This file is the single reference for family names and numbering; earlier drafts with conflicting numbering are superseded.
->>>>>>> cf73a00 (Update assumptions register)
 
 ## 2. Families
 
