@@ -1,4 +1,5 @@
 # Domain Glossary — Executable Sustainable HR Policy Engine (SC-01 & SC-02)
+
 | Term / Entity | Category | Formal Definition | Key Attributes |
 | :--- | :--- | :--- | :--- |
 | **Employee** | Actor / Core Entity | A staff member who submits leave requests (SC-01) and is the subject of shift and workspace assignments (SC-02). | `employee_id`, `name`, `role`, `manager_id`, `leave_balance_days`, `night_certified`, `night_cert_valid_until` |

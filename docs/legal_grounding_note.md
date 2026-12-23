@@ -1,6 +1,7 @@
 # Legal Grounding Note and Corrections to Earlier Drafts
 
 ## 1. Role of the Directive
+
 Directive 2003/88/EC is used as a reference point for thresholds in FAM-05 (C05) and FAM-07 (C07), which are active in SC-02. Under ASM-01 the project rules are illustrative organizational policies, not statutory compliance rules. Check every article wording below against the official EUR-Lex text before citing it in the thesis.
 
 ## 2. Corrected wording
@@ -15,6 +16,7 @@ Directive 2003/88/EC is used as a reference point for thresholds in FAM-05 (C05)
 | Art. 7 (not used) | Art. 7: at least four weeks of paid annual leave. Context for the leave balance in C03, not a rule the engine enforces. |
 
 ## 3. Corrected formulation of the former CON-02 (leave protection in shift scheduling)
+
 Earlier formula: not exists a leave r covering the shift date, OR exists any waiver w. The error: the waiver was not tied to the same employee, date range or leave type, and the medical exclusion was ignored.
 
 Corrected: for an employee e assigned to shift s, for every leave r of e with s.date in [r.start, r.end], the assignment is allowed only if r.type = LEAVE (not MEDICAL) and there exists a waiver w of e with type EMERGENCY_WAIVER, with w.approved_by not empty and different from e, and s.date in [w.start, w.end].

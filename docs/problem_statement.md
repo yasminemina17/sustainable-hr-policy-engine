@@ -9,7 +9,9 @@
 Together the scenarios cover the social dimension (fair, auditable decisions, protected rest and health) and the environmental dimension (energy-aware workspace use) of sustainable HRM. This is a project framing, not a literature claim.
 
 ## 2. Operational problem
+
 In many organizations these rules are written in handbooks and emails, or hardcoded in application logic. This causes four problems:
+
 - **Late detection:** violations such as self-approval, a skipped approval, a missed deadline or insufficient rest are found only after the fact.
 - **High evolution cost:** a policy change requires a developer to edit, retest and redeploy code.
 - **Hidden contradictions and mixed priorities:** conflicting rules go unnoticed, and mandatory rules are mixed with weighted preferences.
@@ -28,13 +30,16 @@ In many organizations these rules are written in handbooks and emails, or hardco
 | Policy Engine (system) | SC-01, SC-02 | Validates policies, checks rules, ranks candidates and produces a trace. |
 
 ## 4. Proposed approach
+
 Express the HR policy rules as an executable, machine-readable policy model, check it statically for contradictions, execute it on scenario data in two tiers (hard rules filter, soft preferences rank), and produce a structured decision trace naming each rule applied. The choice of the source representation is decided in `source_formalism_decision.md` from the literature evidence, not assumed here.
 
 ## 5. Scope
+
 - **In scope:** eight constraint families across SC-01 and SC-02; policy representation; static validation; two-tier execution; decision trace; evaluation on realistic cases.
 - **Out of scope:** payroll, real HRIS integration, full roster generation or optimization solvers (the engine evaluates and ranks candidate assignments, it does not build a full schedule), and timed-automata and UPPAAL verification (Team 2 per the supervisor's Team 1 document).
 
 ## 6. Research questions
+
 - **RQ1:** How can a declarative representation express hard rules and weighted soft preferences across the eight families in one readable form?
 - **RQ2:** How can contradictions be detected before execution while producing explainable decision traces?
 - **RQ3:** How much does externalizing the rules reduce the effort of a policy change compared with hardcoded logic?

@@ -1,7 +1,9 @@
 # Constraint Families — Two-Scenario Scope (SC-01 and SC-02)
 
 ## 1. Basis
+
 The families are derived from the steps of two anchor scenarios documented in `hr_workflow_model.md`:
+
 - **SC-01 – Leave Request Approval** (workflow, authorization, eligibility, deadline).
 - **SC-02 – Sustainable Shift & Workspace Allocation** (work and rest time, workspace capacity, health and safety, sustainability and fairness).
 
@@ -21,12 +23,15 @@ Each family is kept only because a concrete scenario step triggers it. They are 
 | FAM-08 | Sustainability & Fairness | SC-02 | Engine ranks the feasible candidates | C08 – Eco-Zone Consolidation Preference | 2 SOFT | Decision-oriented (weighted ranking) |
 
 ## 3. Two-tier principle
+
 Tier 1 HARD constraints must hold for a candidate to be feasible. Tier 2 SOFT preferences only rank candidates that passed Tier 1 (ASM-06). SC-01 uses Tier 1 only.
 
 ## 4. Link to sustainable HRM
+
 - **Social dimension:** fair, auditable leave handling (SC-01) and protection of rest and health (FAM-05, FAM-07).
 - **Environmental dimension:** workspace consolidation to reduce energy use (FAM-08).
 This is a project framing, not a literature claim. Evidence for it belongs in Section 02.
 
 ## 5. Candidate families not selected for now
+
 Workload equity (weekend and night shift distribution) and commute sustainability may become a second FAM-08 example later, if the literature review and prototype show it is needed (see UQ-07).
