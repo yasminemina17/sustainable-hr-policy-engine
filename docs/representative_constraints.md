@@ -132,7 +132,7 @@ Notation: `r` = leave request, `e` = employee, `m` = manager decision, `f` = fin
 7. **Expected behavior or outcome:** A `NIGHT` assignment is feasible only if the employee is certified and the certificate is valid on the shift date, and the duration does not exceed the maximum. Otherwise the candidate is rejected and the trace names the failed condition.
 8. **Invalid or exceptional case:** Uncertified employee; expired certificate; a 10-hour night shift. Non-night shifts are not subject to this rule.
 9. **Classification:** Decision-oriented (eligibility plus threshold); Tier 1 HARD.
-10. **Source or justification:** [REG] Directive 2003/88/EC Art. 8 (average night-work limit) and Art. 9 (health assessment of night workers); verify on EUR-Lex. Turning the averaged limit into a per-shift limit of 8 hours is a simplification and is [HYP] (ASM-01, ASM-09).
+10. **Source or justification:** [REG] Directive 2003/88/EC Art. 8 (average night-work limit; absolute 8-hour limit for hazardous or strenuous night work) and Art. 9(1)(a) (right to a free health assessment); wording checked on EUR-Lex. Requiring a valid night-work clearance before assignment, and applying 8 hours per shift to all night shifts, are project policies [HYP] (ASM-01, ASM-09).
 
 **Formal condition:** `shift.shift_type ≠ NIGHT`, or (`employee.night_certified = true` and `employee.night_cert_valid_until ≥ shift.date` and `shift.duration_hours ≤ max_night_shift_hours`).
 

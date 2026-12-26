@@ -3,6 +3,7 @@
 ## Part A – SC-01 Leave Request Approval
 
 ### A.1 Workflow card
+
 - **Actors:** Employee, Line Manager, HR Officer, Policy Engine.
 - **Trigger event:** The employee submits a leave request.
 - **Inputs:** leave type, start date, end date, employee data (balance, line manager).
@@ -64,6 +65,7 @@ flowchart TD
 ## Part B – SC-02 Sustainable Shift & Workspace Allocation
 
 ### B.1 Workflow card
+
 - **Actors:** Shift Planner, Employee, Policy Engine (Facility Manager is a candidate data owner, UQ-08).
 - **Trigger event:** The Shift Planner submits candidate assignments (employee, shift, room).
 - **Inputs:** employee data (previous shift, night certification), shift data (time, type, duration), room data (capacity, eco tier), building occupancy, policy parameters.
